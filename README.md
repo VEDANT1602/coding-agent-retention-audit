@@ -6,7 +6,7 @@ One public coding-agent submission resolved 66 more benchmark issues than an ear
 
 This short empirical study measures how often a larger score conceals lost coverage, how tightly project totals bound the losses, and how much a reviewer learns by inspecting a random sample of the earlier successes.
 
-[Read the paper (PDF)](manuscript.pdf) · [Manuscript text](manuscript.md) · [Inspect the comparisons](results.csv) · [Inspect the partial audits](audit.csv)
+[Read the paper (PDF)](manuscript.pdf) · [Download for University of Oklahoma](https://github.com/VEDANT1602/coding-agent-retention-audit/releases/download/working-paper-v1.1/University_of_Oklahoma_Ze_Shi_Li_Coding_Agent_Retention_Vedant_Thaker.pdf) · [Manuscript text](manuscript.md) · [Inspect the comparisons](results.csv) · [Inspect the partial audits](audit.csv)
 
 ## Evidence
 
