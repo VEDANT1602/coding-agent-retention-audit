@@ -1,54 +1,34 @@
-"""Plot feasible and observed losses for the two Amazon Q submissions in Figure 1."""
-import csv
-from pathlib import Path
-
+"""Plot the within-band reference distribution for the two Amazon Q records."""
+from conditional import AMAZON_MAY, AMAZON_JULY
+from compare import read
+from run import ROOT
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 
-ROOT = Path(__file__).resolve().parent
-EARLIER = "20240509_amazon-q-developer-agent-20240430-dev"
-LATER = "20240721_amazon-q-developer-agent-20240719-dev"
-
 
 def main():
-    with (ROOT / "results.csv").open(encoding="utf-8", newline="") as stream:
-        row, = (r for r in csv.DictReader(stream) if (r["earlier"], r["later"]) == (EARLIER, LATER))
-    global_bounds = int(row["global_lo"]), int(row["global_hi"])
-    project_bounds = int(row["project_lo"]), int(row["project_hi"])
-    lost, cap = int(row["old_only"]), int(row["cap"])
-
-    plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9.3,
-                         "axes.labelcolor": "#18262D", "text.color": "#18262D",
-                         "xtick.color": "#40515A", "ytick.color": "#18262D"})
-    fig, ax = plt.subplots(figsize=(4.2, 2.25))
-    fig.subplots_adjust(left=0.29, right=0.955, top=0.93, bottom=0.28)
-    line_color = "#37647B"
-    for height, (lo, hi) in zip((2, 1), (global_bounds, project_bounds)):
-        ax.hlines(height, lo, hi, lw=2.5, color=line_color)
-        ax.vlines([lo, hi], height-0.09, height+0.09, lw=1.5, color=line_color)
-        ax.annotate(f"{lo}–{hi}", (hi, height), xytext=(-1, 6),
-                    textcoords="offset points", ha="right", color=line_color, fontsize=9)
-    ax.axvline(cap, ymin=0, ymax=0.94, ls=(0, (2, 2)), lw=1.2, color="#9F4B2C", zorder=0)
-    ax.annotate(f"Cap {cap}", (cap, -0.51), xytext=(-2, 0), textcoords="offset points",
-                ha="right", va="center", fontsize=8.5, color="#853920")
-    ax.scatter([lost], [0], marker="D", s=36, color="#163D3E", zorder=3)
-    ax.annotate(f"{lost} lost", (lost, 0), xytext=(7, 0), textcoords="offset points",
-                va="center", color="#163D3E", fontweight="bold", fontsize=9.2)
-    ax.set_ylim(-0.71, 2.45)
-    ax.set_xlim(-2, global_bounds[1]+4)
-    ax.set_yticks([2, 1, 0], ["Overall totals", "12 project totals", "Paired verdicts"])
-    ax.set_xticks([0, 32, 64, 96, 128])
-    ax.set_xlabel("Earlier resolutions lost (issues)", labelpad=5)
-    ax.tick_params(axis="y", length=0, pad=5, labelsize=9.1)
-    ax.tick_params(axis="x", width=.7, length=3, pad=3, labelsize=8.5)
-    for side in ("top", "right", "left"):
-        ax.spines[side].set_visible(False)
-    ax.spines["bottom"].set_color("#89969D")
-    fig.savefig(ROOT / "figure.png", dpi=400, facecolor="white")
+    pair, = (r for r in read("conditional_ranges.csv")
+             if (r["earlier"], r["later"]) == (AMAZON_MAY, AMAZON_JULY))
+    lo, hi = int(pair["reference_low"]), int(pair["reference_high"])
+    actual = int(pair["observed_losses"])
+    counts = [(int(r["losses"]), float(r["probability"])) for r in read("amazon_reference.csv")]
+    visible = [(x, p) for x, p in counts if p >= 0.0001 or x == actual]
+    fig, ax = plt.subplots(figsize=(5.8, 2.4))
+    fig.subplots_adjust(bottom=.23, top=.91, right=.97, left=.12)
+    for x, probability in visible:
+        ax.bar(x, 100 * probability, width=.86, color="#27576d" if lo <= x <= hi else "#aabdc4")
+    ax.axvline(actual, color="#954326", lw=1.6)
+    ax.text(actual + .35, 14, f"Observed: {actual}", color="#843917", va="top", fontsize=10)
+    ax.text(.985, .93, f"Central 95%: {lo}–{hi}", ha="right", va="top",
+            transform=ax.transAxes, color="#244d63", fontsize=10)
+    ax.set_xlabel("Earlier resolutions lost (issues)")
+    ax.set_ylabel("Probability (%)")
+    ax.set_ylim(bottom=0, top=16)
+    ax.set_xlim(visible[0][0] - .8, visible[-1][0] + .8)
+    ax.spines[["right", "top"]].set_visible(False)
+    fig.savefig(ROOT / "figure.png", dpi=320, facecolor="white")
     plt.close(fig)
-
-
 if __name__ == "__main__":
     main()

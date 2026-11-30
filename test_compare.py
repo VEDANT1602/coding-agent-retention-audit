@@ -5,9 +5,36 @@ from statistics import mean, median
 import unittest
 
 from compare import expected_loss, read, repeat_loss_pct
+from conditional import assignment_counts, central_range
 
 
 class ComparisonTests(unittest.TestCase):
+    def test_conditional_range_from_all_binary_assignments(self):
+        earlier = [(1, 1, 0, 0, 0), (0, 1, 0), (1,)]
+        later_totals = [3, 2, 0]
+        cells = [(len(flags), sum(flags), quota) for flags, quota in zip(earlier, later_totals)]
+        reference = Counter()
+        placements = [list(combinations(range(len(flags)), quota))
+                      for flags, quota in zip(earlier, later_totals)]
+        for selected in product(*placements):
+            lost = sum(value for flags, successes in zip(earlier, selected)
+                       for index, value in enumerate(flags) if index not in successes)
+            reference[lost] += 1
+        self.assertEqual(assignment_counts(cells), reference)
+        expanded = sorted(reference.elements())
+        self.assertEqual(central_range(reference), (expanded[0], expanded[-1]))
+
+    def test_reference_ranges_and_audit_list(self):
+        intervals = read("conditional_ranges.csv")
+        self.assertEqual(Counter(r["position"] for r in intervals),
+                         {"inside": 786, "below": 65, "above": 21})
+        a = next(r for r in intervals if r["earlier"].startswith("20240509_amazon")
+                 and r["later"].startswith("20240721_amazon"))
+        self.assertEqual((a["reference_low"], a["reference_high"], a["observed_losses"]), ("27", "38", "23"))
+        lost = {r["task_key"] for r in read("outcomes.csv")
+                if r[a["earlier"]] == "1" and r[a["later"]] == "0"}
+        self.assertEqual({r["task_key"] for r in read("amazon_audit.csv")}, lost)
+
     def test_conditional_shuffle_by_enumeration(self):
         groups = [((1, 0, 1), (0, 1, 1)), ((0, 1), (1, 0))]
         samples = [set(permutations(b)) for _, b in groups]

@@ -1,8 +1,10 @@
 """Optionally reconstruct the outcome-only dataset from the pinned public reports."""
+import argparse
 import csv
 import hashlib
 import io
 import json
+import sys
 import urllib.request
 from pathlib import Path
 
@@ -33,18 +35,37 @@ def convert(reports):
     return rows
 
 
+def load_report(row):
+    label = row["submission"]
+    url = BASE + COMMIT + f"/evaluation/verified/{label}/results/results.json"
+    with urllib.request.urlopen(url, timeout=45) as response:
+        raw = response.read()
+    if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != row["git_blob"]:
+        raise ValueError(f"Upstream blob mismatch for {label}")
+    return json.loads(raw)
+
+
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--amazon-ids", action="store_true",
+                        help="print the public issue IDs for the 23 archived Amazon Q losses")
+    args = parser.parse_args()
     with (ROOT / "sources.csv").open(encoding="utf-8", newline="") as f:
         manifest = list(csv.DictReader(f))
-    reports = []
-    for row in manifest:
-        label = row["submission"]
-        url = BASE + COMMIT + f"/evaluation/verified/{label}/results/results.json"
-        with urllib.request.urlopen(url, timeout=45) as response:
-            raw = response.read()
-        if hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest() != row["git_blob"]:
-            raise ValueError(f"Upstream blob mismatch for {label}")
-        reports.append((label, json.loads(raw)))
+    if args.amazon_ids:
+        from conditional import AMAZON_MAY, AMAZON_JULY
+        records = {row["submission"]: row for row in manifest}
+        before, after = (set(load_report(records[k])["resolved"]) for k in (AMAZON_MAY, AMAZON_JULY))
+        identifiers = [(hashlib.sha256(task.encode()).hexdigest()[:16], task) for task in sorted(before - after)]
+        with (ROOT / "amazon_audit.csv").open(encoding="utf-8", newline="") as f:
+            expected = {row["task_key"] for row in csv.DictReader(f)}
+        if {key for key, task in identifiers} != expected:
+            raise ValueError("Recovered issue IDs disagree with the published audit list")
+        writer = csv.writer(sys.stdout, lineterminator="\n")
+        writer.writerow(["task_key", "instance_id"])
+        writer.writerows(identifiers)
+        return
+    reports = [(row["submission"], load_report(row)) for row in manifest]
     output = io.StringIO(newline="")
     w = csv.writer(output, lineterminator="\n")
     w.writerow(["project", "task_key", *[label for label, _ in reports]])
