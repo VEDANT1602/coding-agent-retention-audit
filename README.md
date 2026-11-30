@@ -1,60 +1,64 @@
-# When a higher coding-agent score hides lost resolutions
+# The issues a higher-scoring coding agent leaves behind
 
-One public coding-agent submission resolved 66 more benchmark issues than an earlier submission from the same organization. It gained 89 resolutions and lost 23. Every project total stayed level or increased.
+An earlier Amazon Q submission resolved 128 SWE-bench Verified issues. A later one resolved 194. It kept 105 previous successes, gained 89 and lost 23. This study follows those issue-level transitions across 51 archived submissions from 2024 and compares them with two references: equally difficult issues in the same historical panel, and genuine reruns of fixed configurations on the same 500 issues.
 
-![Amazon Q comparison showing the range of possible losses from overall and project totals and the 23 actual losses in the paired results](figure.png)
+[Preprint (PDF)](manuscript.pdf) · [Manuscript](manuscript.md) · [Historical comparisons](results.csv) · [Difficulty-matched results](case_mix.csv)
 
-This short empirical study measures how often a larger score conceals lost coverage, how tightly project totals bound the losses, and how much a reviewer learns by inspecting a random sample of the earlier successes.
-
-[Read the paper (PDF)](manuscript.pdf) · [Download for University of Oklahoma](https://github.com/VEDANT1602/coding-agent-retention-audit/releases/download/working-paper-v1.1/University_of_Oklahoma_Ze_Shi_Li_Coding_Agent_Retention_Vedant_Thaker.pdf) · [Manuscript text](manuscript.md) · [Inspect the comparisons](results.csv) · [Inspect the partial audits](audit.csv)
-
-## Evidence
-
-The study uses all 51 submission directories dated 2024 in a pinned copy of the SWE-bench Verified results archive. It joins their archived resolution flags across the same 500 software issues. Of 1,028 chronological comparisons with a positive score gain, 872 gained at least 25 issues. The headline criterion permits losing at most one tenth of the earlier successes.
-
-| Finding on the 872 qualifying comparisons | Result |
+| Result | Observation |
 |---|---:|
-| Pairs that lost at least one earlier resolution | 853 |
-| Pairs that exceeded the 10% loss allowance | 622 |
-| Pairs whose threshold status follows from the 12 project totals | 0 |
-| Median earlier resolutions lost | 21 |
+| Chronological pairs gaining at least 25 issues | 872 |
+| Pairs losing over 10% of earlier resolutions | 622 |
+| Median loss among earlier successes | 13.74% |
+| Median expected loss after matching peer solve counts | 13.96% |
+| Median paired observed minus expected loss | −0.46 percentage points |
+| Fixed-configuration repeats, median across 21 configurations | 4.63% |
+| Fixed-configuration range | 2.15–15.77% |
 
-For each pair, the audit draws at most 64 earlier successes without replacement and checks their later verdicts. Averaging exact sampling probabilities over the cohort gives **55.80% correct decisions, 0.38% wrong decisions and 43.82% inconclusive outcomes**. Publishing the shared-resolution count would instead settle the decision for any specified pair directly.
+The historical comparison sets aside both submissions and uses the other 49 to stratify each issue by its solve count. It preserves each submission's margins in each band. The repeat reference recovers the fraction of first-run resolutions lost on a second attempt from published five-run pass@1 and pass@2 rates. The experiments use different agents, score ranges and selection rules. Their rates cannot be subtracted to estimate how much of a 2024 loss was caused by switching.
 
-## Reproduce the results
+![Two curves showing how gain and loss cutoffs affect historical exceedances](thresholds.png)
 
-From the repository root, use Python 3.11 or newer. All analysis and tests use the standard library and run offline.
+## Reproduce
+
+Run from this directory with Python 3.11 or later. The analysis and checks use the standard library. Inputs are included.
 
 ```bash
 python run.py
+python compare.py
 python verify.py
+python test_compare.py
 ```
 
-The analysis regenerates [results.csv](results.csv) and [audit.csv](audit.csv). The verifier checks the paired evidence against the raw verdict table, proves the reported bounds by exhaustive enumeration for small populations and cross-checks the sampling calculation against explicit samples. You can also run the verifier first to inspect the distributed results.
+The first script reconstructs the paired counts, disclosure bounds and partial-audit results. The second computes the retrospective case-mix controls, repeated-run reference and all 29,997 combinations of an integer gain cutoff and a whole-percent loss allowance. Tests check bounds by exhaustive enumeration, inspect the paired records, and separately enumerate within-band permutations, small hypergeometric samples and ordered repeated trials.
 
-To redraw [Figure 1](figure.png) from the single Amazon Q comparison in `results.csv`, run the [chart generator](make_figure.py). The figure was produced with Matplotlib 3.7.3.
+To draw the two figures using the plotting environment tested here:
 
 ```bash
 python -m pip install matplotlib==3.7.3 "numpy<2"
 python make_figure.py
+python plot_thresholds.py
 ```
 
-| File | Unit of observation |
+## Files
+
+| Resource | Unit or purpose |
 |---|---|
-| [sources.csv](sources.csv) | One submission, including its source Git blob identifier, resolved count and number of missing generations |
-| [outcomes.csv](outcomes.csv) | One task, its project, a stable hashed task key and 51 binary verdicts |
-| [results.csv](results.csv) | One chronological comparison with a positive gain, including lost, gained and retained counts and sharp bounds |
-| [audit.csv](audit.csv) | One primary comparison and one sampling budget, including probabilities of both decisions and an inconclusive result |
-| [fetch_data.py](fetch_data.py) | Optional reconstruction of the verdict matrix from the public source reports |
+| [outcomes.csv](outcomes.csv) · [sources.csv](sources.csv) | One issue and its 51 binary verdicts; one source report and Git blob ID per submission |
+| [results.csv](results.csv) · [audit.csv](audit.csv) | One positive-gain pair; one primary pair and sample budget |
+| [case_mix.csv](case_mix.csv) | One primary pair, its observed losses and five exact permutation means |
+| [difficulty_bands.csv](difficulty_bands.csv) | Pair-by-issue counts of earlier successes and actual losses by peer solve-count band |
+| [repeat_inputs.csv](repeat_inputs.csv) · [repeats.csv](repeats.csv) | Published pass rates and the derived within-configuration conditional loss rate |
+| [thresholds.csv](thresholds.csv) | Eligible pairs, actual exceedances and decisions possible from project totals for every supported pair of thresholds |
+| [figure.png](figure.png) · [thresholds.png](thresholds.png) | Amazon Q loss intervals and threshold sensitivity |
 
-To check the upstream inputs with an internet connection, run `python fetch_data.py`. The script downloads the 51 pinned JSON reports, verifies each Git blob identifier and compares the reconstructed matrix with the included copy.
+## Data and attribution
 
-## Provenance and interpretation
+The historical matrix is a derived factual tabulation of public SWE-bench verdicts. The optional `python fetch_data.py` downloads the 51 source reports, verifies their Git blob IDs and compares the reconstructed matrix with the included table. A zero denotes absence from a submission's resolved list and includes cases with no generated output. This archive records one verdict per submission and issue. [Pinned SWE-bench experiments snapshot](https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified) · [Verified benchmark](https://openai.com/index/introducing-swe-bench-verified/)
 
-The source is the public SWE-bench experiments archive at commit `40f164d5b8f1d249bf95a6df8b74b577fd8e519d`. The input tables are a new factual tabulation of reported verdicts. The optional reconstruction downloads status reports only. Source programs, generated patches, issue text and execution logs are outside the artifact. [Upstream reports](https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified) · [Verified benchmark description](https://www.swebench.com/verified.html)
+The repeat-rate input transcribes the two numeric Verified columns for the 21 main-sweep configurations in Gupta, Chaturvedi, Sengupta, Huan and Deoras, *Dissecting model behavior through agent trajectories*, version 3 (2026), Appendix C, Tables 10–13 and 16. The study reports five attempts per issue. Equation (13) defines its estimator. The inputs retain the published precision. The conditional switch rates and their comparison with the 2024 panel were calculated here. The source is licensed under CC BY 4.0. [Source paper](https://arxiv.org/pdf/2606.17454v3) · [Source license](https://creativecommons.org/licenses/by/4.0/)
 
-A zero means that this submission did not record the task as resolved. One run can miss a resolution for several reasons. These counts describe the archived runs. They cannot establish the cause of individual changes, correctness of the patches, reliability across repeated runs or productivity in a workplace. The manuscript discusses the relation to research on [paired benchmark verdicts](https://arxiv.org/abs/2609.17394) and [AI tool adoption in software engineering](https://arxiv.org/abs/2406.17325).
+## Publication and maintenance
 
-Repository maintainer: **Vedant Thaker**.
+Independent preprint maintained by **Vedant Thaker**. The intended outlet is *Information and Software Technology*, Short Communications. The paper examines an empirical software metric and the conditions under which it informs tool selection. The journal lists both empirical software-engineering studies and software quality and metrics in its scope. [Publisher's description of the journal and article type](https://shop.elsevier.com/journals/information-and-software-technology/0950-5849)
 
-The intended article type is a Short Communication in *Information and Software Technology*. The empirical question concerns what evidence a team needs when replacing a coding assistant. [Journal scope](https://www.sciencedirect.com/journal/information-and-software-technology/about/aims-and-scope)
+[Download the latest preprint](https://github.com/VEDANT1602/coding-agent-retention-audit/releases/latest)

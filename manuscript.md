@@ -1,106 +1,104 @@
-# When a higher coding-agent score hides lost resolutions
+# The issues a higher-scoring coding agent leaves behind
 
 **Vedant Thaker**  
-Working paper · 30 November 2026
+Preprint, not peer reviewed · 30 November 2026
 
 ## Abstract
 
-How much of a coding assistant's earlier coverage survives a gain on the leaderboard? We tested whether scores for individual software projects could answer that question. We paired verdicts from 51 submissions dated 2024 on the same 500 SWE-bench Verified issues. In 872 chronological comparisons, the later submission resolved at least 25 more issues overall. In 622 of these comparisons, it lost more than one in ten of the earlier submission's successes. Even with separate resolution counts for all 12 projects, each of the 872 comparisons was consistent with both acceptable and excessive loss. We also evaluated an audit that checks the later verdict on a random sample of up to 64 earlier successes. Its exact finite-population probabilities, averaged across comparisons, were 55.80% for a correct decision, 0.38% for a wrong decision and 43.82% for an inconclusive result. For a named pair, publishing one additional count would settle the retention question on this benchmark. That count is the number of issues both submissions recorded as resolved.
+Two Amazon Q submissions illustrate a risk in switching coding assistants. The later submission resolved more issues overall, yet it missed 23 that the earlier submission had resolved. To measure how often gains concealed losses, I matched 51 archived SWE-bench Verified submissions from 2024 on the same 500 issues. Of 872 chronological comparisons with a gain of at least five percentage points, 622 lost more than a tenth of the earlier submission's successes. The median loss was 13.74%. A comparison that preserved both agents' scores within bands of issue difficulty predicted nearly the same median, 13.96%. A separate five-run study on the same benchmark also showed losses when the configuration stayed fixed. A loss is evidence about two recorded outcomes. Distinguishing an unstable success from a lasting regression takes repeat runs. For a particular switch, the public issue lists already identify which cases deserve that follow-up.
 
-## The decision behind a score gain
+## From 128 resolutions to 194
 
-The earlier of two Amazon Q submissions in the SWE-bench archive resolved 128 issues. The later one resolved 194. The totals give a reviewer the net gain. Matching the issues shows where that gain came from. The later run gained 89 resolutions and lost 23, even though every project's total held steady or rose. The overall gain of 13.2 percentage points can conceal a loss that matters to a practitioner whose work resembles one of those cases.
+The earlier of two Amazon Q submissions in the SWE-bench archive resolved 128 issues. The later one resolved 194. Every project's total held steady or rose. The later submission kept 105 earlier resolutions, gained 89 and lost 23. Its 13.2-percentage-point improvement and its loss of 17.97% of earlier successes describe the same pair. The first figure tells a team how much the score moved. The second tells it how much of the old coverage disappeared. Joining the two public issue lists identifies the 23 cases to revisit.
 
-Organizations choosing a coding assistant need evidence they can explain to the people who will use it. Li and colleagues examined AI adoption through practitioner interviews and a survey [1]. Wu and colleagues studied developers' intentions, actions, tools and emotions during AI-assisted programming [2]. We examine one piece of evidence available to those making a choice. Pairing benchmark outcomes shows which earlier successes a selected run preserved. The benchmark alone cannot tell a practitioner which of those losses matter for their work.
+SWE-bench evaluates patches for real repository issues [1]. Its Verified subset contains 500 human-filtered cases [2]. The public submission archive already records resolved issue identifiers [3]. Liu and colleagues used those paired verdicts to study the overlap between frontier agents and the difficulty of ranking nearby scores [4]. Here the change is large enough to see on a leaderboard. The question is which earlier resolutions disappear and whether their pattern is unusual for issues of comparable difficulty.
 
-SWE-bench uses repository tests to evaluate whether a submission resolves a software issue [3]. The Verified split contains 500 human-filtered instances [4]. Liu and colleagues used paired verdicts to study whether one set of successes contains another, to compare scaffolds and to assess whether nearby leaderboard entries can be ordered [5]. We ask what a reviewer can establish once a later system has posted a substantial score gain. Do losses among earlier successes stay within a specified allowance? We assess successively more detailed reports against the full paired record and distinguish evidence of excessive loss from insufficient evidence for either decision.
+The study contributes three pieces of evidence.
 
-## Data and comparison population
+- A count of lost resolutions for every chronological 2024 comparison with a positive score gain, with the choice of gain and loss cutoffs exposed.
+- A within-archive comparison that holds fixed each submission's score on cases of similar difficulty.
+- A separate same-configuration reference from five actual attempts per issue, which puts a scale on how much coverage can change on a rerun.
 
-We took all 51 Verified submission directories with a 2024 date prefix from the official SWE-bench experiments repository at commit 40f164d5b8f1d249bf95a6df8b74b577fd8e519d [6]. For each directory, we extracted the issue identifiers in its archived resolved list. Five reports enumerate the full test set when their generated and no-generation records are combined. All five give the same set, and it includes every resolution reported by the 51 submissions. Our matrix contains 25,500 binary outcomes on 500 issues from 12 projects. Django contributes 231 issues and SymPy 75. Together the other ten projects contribute 194.
+![The two Amazon Q submissions share 105 successes and lose 23 earlier successes.](figure.png)
 
-A one records an issue on the submission's resolved list. Every other issue receives a zero, including any for which the submission generated no output. Some submissions share developers, models or tools. We use archive dates to order a hypothetical switch. A later date does not establish that one tool replaced the other in production. The runs in this period resolved between 14 and 311 issues. The bounded window keeps the evidence available for inspection and limits our performance claims to these archived submissions.
+Figure 1. For the May 9 and July 21 Amazon Q submissions, the overall totals allow 0–128 losses. The 12 project totals allow 0–127. The paired verdicts identify 23 losses, above the illustrative allowance of 12.
 
-We found 1,028 comparisons in which one submission had both a strictly later archive date and a higher score. For the main analysis, we required a gain of at least 25 out of 500 issues, or five percentage points. That left 872 comparisons. We also set a criterion for an acceptable switch. The later submission had to retain at least 90% of the earlier successes. We chose both thresholds for this analysis. Every eligible pair has equal weight. Because pairs can share a submission, we make no assumption of independence across them and use no pair-level significance test.
+## Reading the 2024 archive
 
-## What is identifiable from totals?
+I included all 51 Verified submission directories with a 2024 date prefix at commit 40f164d5b8f1d249bf95a6df8b74b577fd8e519d [3]. Five reports enumerate the full issue set when their generated and no-generation lists are combined. The five sets agree, and every reported resolution belongs to that set. The resulting 25,500 flags cover 12 projects. A positive flag means the issue appeared on the archived resolved list. A zero includes attempts with no generated output. A submission date orders the records for a hypothetical switch. It does not establish that one system replaced the other in production.
 
-Consider two submissions evaluated on the same N issues. The earlier one resolved A and the later one resolved B. Of these, L were resolved only by the earlier run and G only by the later run. The observed score gap is G - L. Many different combinations of gains and losses can produce the same gap.
+There were 1,028 pairs with strictly increasing dates and a positive net gain. For the main comparison, I required a gain of 25 issues, five points on the 500-issue benchmark, to focus on a visible improvement. I used a loss allowance of one in ten earlier successes because its denominator is easy to interpret. Both settings are analyst choices. A pair with A earlier successes exceeds the allowance if its loss count is strictly greater than floor(A/10). Each pair has equal weight, so a submission can enter several comparisons. The counts below describe this finite archive.
 
-The smallest possible value of L is max(0, A - B). To attain it, place every success of the run with fewer resolutions among the successes of the other run. The largest possible L is min(A, N - B). To attain it, place as many earlier successes as possible among the later failures. When both runs give totals by project, calculate these bounds for each project and sum the lower and upper bounds separately. Each issue belongs to exactly one project, so the placements giving these bounds can hold at the same time in every project. These bounds are sharp for the finite benchmark. They require no assumption of random sampling or independent solver errors.
+Among the 872 qualifying pairs, 853 lost at least one earlier success. The median pair lost 21 issues. Calculating the loss fraction separately in each pair and then taking the median gives 13.74%. Pooling the denominator instead gives 17,952 losses in 123,552 earlier-success observations, or 14.53%. An issue or a submission can recur in these observations. They are not independent replications.
 
-We allow up to K = floor(A / 10) losses. If the upper bound is at or below K, the pair meets the retention criterion. If the lower bound exceeds K, losses exceed the allowance. Any interval spanning the two possibilities leaves the decision open. Complete paired outcomes give L directly. A publisher could provide the same answer by reporting how many issues both submissions resolved. Subtract that number from A to obtain L. Earlier work [5] motivates reporting paired outcomes. Here we measure how far a reviewer can get on this directional decision with project totals alone.
+## How strongly issue difficulty predicts overlap
 
-## An audit when only some outcomes can be joined
+Consider a reference calculation that keeps both submissions' scores fixed but shuffles which issues the later one solves. For the Amazon Q pair it predicts 78.34 losses, more than three times the 23 observed. It treats every issue as equally interchangeable. The published results offer a way to check that assumption.
 
-A reviewer who has the list of earlier successes can draw m of them uniformly without replacement and retrieve the later verdict for each. The audit needs both that list and access to the later verdicts for the sampled issues. Project totals supply neither. We allow 16, 32 or 64 checks. If the earlier run solved fewer issues than the budget permits, the reviewer checks them all. One check means retrieving one paired verdict. We assign no runtime, token cost or human-review charge to a check.
+For each pair I set aside its two submissions and counted how many of the other 49 resolved each issue. An issue resolved by 2 of the 49 and one resolved by 47 should have different prospects. I grouped the counts into bands of five, from 0–4 through 45–49. Within each band I kept the earlier successes fixed and permuted the later flags while preserving their number. If a band has n issues, a earlier successes and b later successes, its expected losses are a(n − b)/n. Summing this quantity over bands gives the exact permutation mean without simulating any draws. Because the comparison conditions on the later score within every band, it is a retrospective description of overlap. It uses submissions from the whole archive period to measure difficulty.
 
-Suppose L of the A earlier successes were lost. In a sample of m, the number of losses X follows a hypergeometric distribution. Few observed losses favor retention. We declare retention if, at L = K + 1, the probability of observing X or fewer losses is at most 0.05. To declare excessive loss, we require that at L = K the probability of observing X or more losses is at most 0.05. In all other cases the audit is inconclusive. These boundary values of L give the largest probability of a wrong declaration on their respective sides. Each directional error bound applies to a single comparison. It offers no simultaneous guarantee across the 872 decisions.
+| Case-mix reference | Median expected loss (% of earlier wins) | Pairs above their own expectation |
+|---|---:|---:|
+| All issues interchangeable | 50.00 | 0 / 872 |
+| Match on software project | 47.25 | 0 / 872 |
+| Match on other-submission wins, bands of five | 13.96 | 372 / 872 |
+| Match on the exact number of other wins | 13.83 | 405 / 872 |
+| Match on project and bands of five | 14.13 | 370 / 872 |
 
-The full record gives us L for each pair. For each possible number of sampled losses, we calculate its exact probability at that L and add it to the total for the corresponding audit decision. Table 2 averages the resulting probabilities across pairs. This computation uses the recorded outcomes directly and requires no artificial outcomes, repeat agent runs or Monte Carlo draws.
+Table 1. Reference expectations condition on both submissions' success counts in each stratum. The observed median for these same pairs is 13.74%. The number in the last column counts pairs strictly above their own expected loss.
 
-## How much earlier coverage disappears?
+Under the five-count bands the median *paired* difference between observed and expected loss was −0.46 percentage points. Its middle half ran from −1.95 to +1.14 points. The Amazon Q expectation fell from 78.34 losses to 32.28. In the archive as a whole, project identity explained little of the gap from the unstratified calculation. Knowing how often other submissions solved the issue brought the reference much closer.
 
-Table 1 compares the losses in the paired record with the losses a reviewer could prove from project totals. Each row includes every chronological comparison with at least the indicated net gain. Widths are in issues. We calculate the median width separately for the overall and project totals.
+The underlying counts make the difficulty gradient visible. Of 2,182 earlier-success observations on issues that only 0–4 other submissions solved, 1,918 were lost (87.90%). At the other end, on issues that 45–49 others solved, 335 of 22,454 were lost (1.49%). These are pair-by-issue counts and deliberately give frequently compared submissions repeated weight. A team's own issue mix need not resemble either end of the distribution.
 
-| Minimum net gain | Pairs | Median earlier successes lost | Actually above 10% loss | Proven above 10% by project totals | Median width, global / project |
-|---|---:|---:|---:|---:|---:|
-| 1 issue | 1,028 | 23 | 777 | 6 | 144 / 137 |
-| 25 issues | 872 | 21 | 622 | 0 | 135 / 129 |
-| 50 issues | 691 | 16 | 449 | 0 | 129 / 124 |
+## A reference from repeated runs
 
-Of the 872 primary comparisons, 853 lost at least one earlier success. We calculated the fraction of earlier successes lost in each pair. Its median was 13.74%. Project totals alone established that at least one loss occurred in 358 pairs. In the other 514, every project's total stayed level or increased. Across pairs, the median reduction in interval width from using project totals was six issues. Even so, every interval included losses both within and above the 10% allowance. The zero in the main row counts proven cases of excessive loss. The paired outcomes show how often the project totals missed it.
+How often does a success disappear if the configuration stays fixed? Gupta and colleagues ran each configuration in their main Simple Strands Agent sweep five times on every Verified issue [5]. Their experiment allows a check the 2024 archive cannot supply. I used all 21 configurations in that sweep, taking the published pass@1 and pass@2 for the same five attempts and 500 issues from Appendix C, Tables 10 through 13 and Table 16. Appendix B.2, Equation (13), specifies how those rates average over attempts.
 
-Consider the Amazon Q submissions dated May 9 and July 21. Their overall totals allow any loss count from 0 to 128. Using all 12 project totals narrows that range to 0 through 127. Paired records show 105 shared resolutions. The later one therefore lost 23 of the earlier run's 128 successes, or 17.97%, against an allowance of 12. A reviewer who assumed that the net improvement preserved earlier successes would have approved a switch that failed this criterion.
+Choose an issue uniformly and sample two distinct attempts in order. Write p for pass@1 and u for pass@2, the probability that at least one of the two attempts succeeds. Subtracting the probability that the second attempt succeeds from the probability that either succeeds gives u − p. This leaves only outcomes in which the first attempt succeeds and the second fails. Both positions have marginal success probability p. Conditional on a first success, the loss rate is therefore (u − p)/p. This identity averages ordered pairs of attempts across issues. It recovers a success-weighted rate for each configuration from two published aggregates, up to their displayed rounding. It does not recover the individual lost issue identifiers.
 
-![Intervals of 0–128 and 0–127 possible lost issues, with 23 observed losses and an allowance of 12](figure.png)
+The fixed-configuration loss rates ranged from 2.15% to 15.77%, with a median of 4.63% across the 21 configurations. The three above 10% were GPT-OSS 120B (11.23%), GPT-OSS 20B (14.54%) and Qwen3-Coder 30B (15.77%). Thus even a ten-percent loss can occur without replacing the model or harness. The external runs were generally stronger than the 2024 submissions. Only 13 of the 872 earlier scores fall in the external pass@1 range of 51.36–80.80%. The 2024 comparisons also require a positive gain, while the repeat study weights ordered pairs without selecting their score change. Subtracting the repeat-study median from 13.74% would mix the populations, the selection rules and the denominators. There is no verified same-configuration repeat panel for these 51 records in the inputs analyzed here.
 
-Figure 1. How many of the earlier Amazon Q submission's 128 resolutions could have been lost? Each bar shows the range allowed by the reported totals. Matching issues across runs identifies 23 losses, above the allowance of 12.
+## Sensitivity to the decision rule
 
-## How much can a partial audit decide?
+At the five-point gain threshold, 817 pairs exceeded a 5% loss allowance, 622 exceeded 10%, 375 exceeded 15% and 154 exceeded 20%. At a fixed 10% allowance, 777 of 1,028 pairs exceeded it when any positive gain qualified. Requiring a gain of at least 100 issues left 199 of 398, and a gain of at least 200 left 6 of 56. Figure 2 shows how both choices change the result. The artifact supplies all 29,997 combinations of a positive integer gain cutoff from 1 to 297 and a whole-percent allowance from 0 to 100.
 
-Table 2 gives the probability of each audit outcome as a percentage, averaged across the 872 finite populations. For each population, its complete paired record determines which decision is correct.
+![Fraction exceeding the loss allowance as each of the two decision thresholds varies.](thresholds.png)
 
-| Maximum old successes inspected | Correct decision | Wrong decision | Inconclusive |
-|---:|---:|---:|---:|
-| 16 | 20.14% | 0.24% | 79.62% |
-| 32 | 34.94% | 0.48% | 64.58% |
-| 64 | 55.80% | 0.38% | 43.82% |
+Figure 2. Left, the allowance varies across its full range under three gain cutoffs. Right, the gain cutoff varies with the allowance fixed at 10%. Labels give the number of comparisons remaining at selected cutoffs.
 
-With a budget of 64, the audit correctly identified excessive loss in 60.13% of draws for the 622 pairs that exceeded the allowance. For the other 250 pairs, it correctly confirmed retention in 45.02% of draws. Weighting those two rates by the number of pairs in each group gives the overall 55.80%. A small sample often leaves the decision open, especially when the actual loss count lies near the boundary. Treating an inconclusive result as a pass would forfeit the stated error control.
+Django supplies 231 of the 500 issues. Removing those cases while keeping the original 872 pairs raised the count above the 10% allowance from 622 to 645. Restricting the comparisons to earlier submissions dated on or after the August 13 Verified announcement left 323 exceedances among 466 pairs. Eleven submissions reported generating outputs for all 500 issues. Requiring both runs to come from those eleven left 22 exceedances among 42 pairs. Each of these checks changes a different part of the comparison.
 
-## Sensitivity and limits
+## What totals and a small audit can establish
 
-Tightening the loss allowance to 5% put 817 main-cohort pairs over the limit. Project totals proved excessive loss for 26 of them. At a 20% allowance, 154 pairs exceeded the limit and project totals identified none. We also checked the 10% result on the 466 comparisons whose earlier submission was dated on or after August 13, 2024, when Verified was announced [4]. Of these, 323 exceeded the allowance, and project totals settled the decision for none. Eleven submissions reported generating output for all 500 issues. Restricting both sides to those submissions left 42 qualifying comparisons, of which 22 exceeded the allowance.
+The full public issue lists settle the loss count for any archived pair. To see how much information a scoreboard discards, I also analyzed what follows from totals alone. Among N issues, suppose A were resolved earlier and B later. The smallest possible loss is max(0, A − B) and the largest is min(A, N − B). Both endpoints can occur. For separate project scores, sum these bounds across the disjoint projects. Project scores established at least one lost resolution in 358 of the 872 main comparisons. They established which side of the 10% allowance the pair fell on in none.
 
-Django has enough issues to carry considerable weight in an overall task score. When we removed its 231 issues and kept the same 872 pairs, the number exceeding the 10% allowance rose from 622 to 645. This comparison tests sensitivity to the mix of issues. Selecting a new cohort after removing Django would answer a different question because some pairs would fall short of the five-point score gain.
+For comparison with a setting where only some paired flags can be inspected, I evaluated a finite-population audit. Draw earlier successes uniformly without replacement, up to a specified budget. If L of A were lost and m are inspected, the observed loss count X is hypergeometric. Write K = floor(A/10). Declare retention if the lower-tail probability at L = K + 1 is at most 0.05. Declare excessive loss if the upper-tail probability at L = K is at most 0.05. All other observations leave the decision open. The boundary values control each direction of error for an individual pair. The full archived verdicts supply L, so the probabilities can be summed exactly for each pair.
 
-Each submission contributes one published run. Another run could change which issues it resolved and how much the two runs overlapped. The submissions also differ in their scaffolds, model versions, budgets and reporting practices. Stochastic generation, missing output or a harness result could each account for a recorded loss. Wang and colleagues found that some SWE-bench patches that pass the tests still differ from what developers expected [7]. We did not assess patch semantics. Our measure follows recorded resolutions on matched issues, and our probabilities describe the specified audit of those records. To assess the reliability of a replacement in practice, a team would need repeated paired runs and issue weights that reflect its own work.
+Averaged over the 872 pairs, a budget of 64 checks produced a correct decision in 55.80% of possible samples, a wrong decision in 0.38% and an inconclusive result in 43.82%, weighting each possible sample by its probability. With at most 16 checks, only 20.14% of draws produced a correct decision. For the published benchmark a direct join is easier. The sampling result matters when access to the later verdicts is limited.
 
-## Conclusion
+## Interpreting a lost resolution
 
-For every primary comparison, a gain of at least five percentage points and score changes for all twelve projects still left open whether the later submission retained enough earlier successes. A publisher with both sets of outcomes can settle that question at little cost by reporting the number of issues the two runs resolved in common. With access to only a sample of paired outcomes, a reviewer can sometimes reach a defensible decision if the audit can also return an inconclusive result. The team considering the switch must choose how much loss it will accept.
+The 2024 archive changes models, scaffolds, budgets and sometimes the availability of generated output at once. An issue that disappears from a resolved list might return on a rerun. The score-matched calculation also assumes exchangeability within difficulty bands, and the other 49 submissions share model lineages and may implement similar tools. A close fit to the permutation mean gives a descriptive account of case mix. It does not identify a cause for any individual loss. Finally, Wang and colleagues showed that some SWE-bench patches that pass their tests still differ from what developers intended [6]. This paper follows the recorded verdict.
 
-## Data and code availability
+For the Amazon Q switch, the actionable result is the list of 23 cases. A team could rerun both configurations on those cases to investigate them, then use paired repetitions on a representative issue sample if it needs an estimate for deployment. The public record already answers which earlier issues disappeared on these runs. It also shows why that answer, by itself, cannot tell the team whether the replacement will keep missing them.
 
-The companion artifact contains a derived task-by-submission verdict table, source-file identifiers, the analysis code, results for every comparison and audit, and independent checks. The analysis runs offline on the included table using Python's standard library. An optional script reconstructs that table from the pinned public JSON reports.
+## Materials and contributions
 
-## Author contributions and writing assistance
+The companion repository includes the binary outcome matrix, source blob identifiers, repeated-run source rates, all derived comparisons, both figures, and independent checks. The analysis and tests run offline with Python's standard library. The plots use Matplotlib.
 
-Vedant Thaker designed the study and analyzed the results. He selected the research directions and supplied the brief and writing references. OpenAI Codex assisted with the methods, code, literature review and drafting. A local Qwen2.5 model suggested language edits throughout the manuscript.
+Vedant Thaker selected the question, designed the study and analyzed the results. OpenAI Codex assisted with the methods and manuscript, wrote and ran analysis code, and checked the sources and calculations for the difficulty-matched and repeated-run comparisons. A locally run Qwen2.5 model supplied targeted wording suggestions during editing of an earlier draft. The calculations in this version can be reproduced from the named public sources.
 
 ## References
 
-[1] Z. S. Li, N. N. Arony, A. M. Awon, D. Damian and B. Xu. AI Tool Use and Adoption in Software Development by Individuals and Organizations: A Grounded Theory Study. Author preprint (2024). https://arxiv.org/abs/2406.17325
+[1] C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and K. Narasimhan. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR, 2024. https://arxiv.org/abs/2310.06770
 
-[2] Y. Wu, Z. S. Li, K. T. Stolee and B. Xu. How Do Developers Interact with AI? An Exploratory Study on Modeling Developer Programming Behavior. Author preprint (2026). https://arxiv.org/abs/2604.16393
+[2] OpenAI. Introducing SWE-bench Verified. August 13, 2024. https://openai.com/index/introducing-swe-bench-verified/
 
-[3] C. E. Jimenez and colleagues. SWE-bench: Can Language Models Resolve Real-World GitHub Issues? ICLR (2024). https://arxiv.org/abs/2310.06770
+[3] SWE-bench contributors. SWE-bench Experiments, Verified archive. Snapshot 40f164d5b8f1d249bf95a6df8b74b577fd8e519d. https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified
 
-[4] OpenAI. Introducing SWE-bench Verified (August 13, 2024). https://openai.com/index/introducing-swe-bench-verified/
+[4] F. Liu, Y. Liu, R. Sun, L. Luo and S. Guo. Coding Agents Have Converged: Why the SWE-bench Leaderboard Can No Longer Order Its Top Entries, and What to Measure Instead. ADMA, 2026. https://arxiv.org/abs/2609.17394
 
-[5] F. Liu, Y. Liu, R. Sun, L. Luo and S. Guo. Coding Agents Have Converged: Why the SWE-bench Leaderboard Can No Longer Order Its Top Entries, and What to Measure Instead. Author preprint (2026). https://arxiv.org/abs/2609.17394
+[5] G. Gupta, V. Chaturvedi, S. Sengupta, J. Huan and A. Deoras. Dissecting model behavior through agent trajectories. arXiv:2606.17454v3, 2026. Main sweep, Appendix B.2 equation (13) and Appendix C tables 10–13 and 16. https://arxiv.org/pdf/2606.17454v3
 
-[6] SWE-bench contributors. SWE-bench Experiments, Verified submissions. Snapshot 40f164d5b8f1d249bf95a6df8b74b577fd8e519d. https://github.com/SWE-bench/experiments/tree/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/verified
-
-[7] Y. Wang, M. Pradel and Z. Liu. Are “Solved Issues” in SWE-bench Really Solved Correctly? An Empirical Study. ICSE (2026). https://software-lab.org/publications/icse2026_SWE-bench-correctness.pdf
+[6] Y. Wang, M. Pradel and Z. Liu. Are “Solved Issues” in SWE-bench Really Solved Correctly? An Empirical Study. ICSE, 2026. https://software-lab.org/publications/icse2026_SWE-bench-correctness.pdf
