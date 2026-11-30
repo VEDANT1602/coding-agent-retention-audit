@@ -1,0 +1,7 @@
+design,pairs,min_peers,max_peers,observed_losses_median_pct,original_expected_median_pct,expected_losses_median_pct,matched_size_random_median_pct,original_below,below,original_inside,inside,original_above,above
+different_system_family,872,43,49,13.740458,13.958095,14.214777,13.988537,65,69,786,787,21,16
+known_model_provider,126,30,30,13.74179,14.657279,15.594921,,16,17,110,109,0,0
+different_model_provider,126,10,29,13.74179,14.657279,20.140154,16.674399,16,74,110,52,0,0
+known_agent_org,117,17,17,13.888889,14.264967,16.046828,,10,18,103,97,4,2
+different_agent_org,117,11,17,13.888889,14.264967,17.038565,16.630844,10,29,103,88,4,0
+strictly_earlier,287,20,46,12.741313,13.65471,15.63409,14.280436,41,107,239,179,7,1

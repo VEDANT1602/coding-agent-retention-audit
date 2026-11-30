@@ -1,0 +1,52 @@
+submission,metadata_blob,archive_agent,archive_agent_org,archive_model_org,archive_model_display,archive_models,system_family,model_providers
+20240402_rag_claude3opus,7d7f873c6b93a4f85208a0f4d0e596cb049b7c38,RAG baseline,,Anthropic,Claude 3 Opus,claude-3-opus-20240229,RAG baseline,Anthropic
+20240402_rag_gpt4,d9019f055d7bfc95f4a2665e48115c84978482ed,RAG baseline,,OpenAI,GPT-4 (1106),gpt-4-1106-preview,RAG baseline,OpenAI
+20240402_sweagent_claude3opus,a145782aa13cbdb2323357215994984a1b654c06,SWE-agent,SWE-agent,Anthropic,Claude 3 Opus,claude-3-opus-20240229,SWE-agent,Anthropic
+20240402_sweagent_gpt4,b344ac510466a7a62ccade9199af51568043ad79,SWE-agent,SWE-agent,OpenAI,GPT-4 (1106),gpt-4-1106-preview,SWE-agent,OpenAI
+20240509_amazon-q-developer-agent-20240430-dev,5789cf0380b7d5b417a79472ea9204b7de1c3499,Amazon Q Developer Agent,AWS,,Undisclosed,,AWS,
+20240612_MASAI_gpt4o,6019b3845d66115da3ecc8e44776f46af6f650ac,MASAI,,OpenAI,GPT-4o,gpt-4o-2024-08-06,MASAI,OpenAI
+20240615_appmap-navie_gpt4o,404d36273fec9f8b05c359b614b92d8c73ee5f69,AppMap Navie,,OpenAI,GPT-4o,gpt-4o-2024-05-13,AppMap Navie,OpenAI
+20240617_factory_code_droid,14756ffe708493359e1567b0fafabcb8cb47d15f,Factory Code Droid,,,Undisclosed,,Factory Code Droid,
+20240620_sweagent_claude3.5sonnet,ac6e86a1882bca9ac33564a03bf66ac067659b80,SWE-agent,SWE-agent,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022,SWE-agent,Anthropic
+20240628_autocoderover-v20240620,6fb8776ef184f1332b57d7ce75a89ecdbdfb2f4b,AutoCodeRover,,OpenAI,GPT-4o,gpt-4o-2024-05-13,AutoCodeRover,OpenAI
+20240721_amazon-q-developer-agent-20240719-dev,a7e7641fa899050a35c1b5ef30fb7a94794e1f60,Amazon Q Developer Agent,AWS,,Undisclosed,,AWS,
+20240728_sweagent_gpt4o,e9bcdd7d8376193c57c56397c80c173f69449bcc,SWE-agent,SWE-agent,OpenAI,GPT-4o,gpt-4o-2024-05-13,SWE-agent,OpenAI
+20240820_epam-ai-run-gpt-4o,565a40ec1b2a2fd89c3fd6ca6a635e043e309ace,EPAM AI/Run Developer Agent,,OpenAI,GPT-4o,gpt-4o-2024-08-06,EPAM AI/Run Developer Agent,OpenAI
+20240820_honeycomb,0de6d5cd749aa11d1aead6dcdb4fcfe7401b6470,Honeycomb,,,Undisclosed,,Honeycomb,
+20240824_gru,ba1322b47f273983c370ce55d6809517191b8c99,Gru,,,Undisclosed,,Gru,
+20240918_lingma-agent_lingma-swe-gpt-72b,15f2ca9c727e9600ec33d26289d61e582580d78f,Lingma Agent,Alibaba,OpenAI,Lingma SWE-GPT 72b (v0918),,Alibaba,
+20240918_lingma-agent_lingma-swe-gpt-7b,b4672c28d5f1c21cc16bfacb57eb080f1b555e06,Lingma Agent,Alibaba,OpenAI,Lingma SWE-GPT 7b (v0918),,Alibaba,
+20240920_solver,e83403c9c61d1368c98aa2b273ec10c8926f0c2e,Solver,,,Undisclosed,,Solver,
+20240924_solver,7608ea9de16cff6d824f45edaa048cd4c6e6c6b2,Solver,,,Undisclosed,,Solver,
+20241001_nfactorial,13c47dc806e11b72030aff369d242a5640e5435f,nFactorial,,,Undisclosed,,nFactorial,
+20241002_lingma-agent_lingma-swe-gpt-72b,a05e0f2681bde940c1383cadbc83ae53d3860984,Lingma Agent,Alibaba,OpenAI,Lingma SWE-GPT 72b (v0925),,Alibaba,
+20241002_lingma-agent_lingma-swe-gpt-7b,0677ee43c48dc3dc3c3d76bdcca008076dfa60ec,Lingma Agent,Alibaba,OpenAI,Lingma SWE-GPT 7b (v0925),,Alibaba,
+20241007_nfactorial,fa162cbebbf114dc91a0456962d3a91144cc86b5,nFactorial,,,Undisclosed,,nFactorial,
+20241016_composio_swekit,280cc38b14ed56c5021577fedb60d8b8d9deeeec,Composio SWEkit,,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022|claude-3.5-sonnet-20241022,Composio SWEkit,Anthropic
+20241016_epam-ai-run-gpt-4o,013ef8262aa6f0c1ef8b0d7bb8481a252e332bcc,EPAM AI/Run Developer Agent,,OpenAI,GPT-4o,gpt-4o-2024-08-06,EPAM AI/Run Developer Agent,OpenAI
+20241022_tools_claude-3-5-haiku,f2cf1a01c2eafb45add39c8302187dc134d222d6,Tools,Anthropic,Anthropic,Claude 3.5 Haiku,claude-3-haiku-20240307,Anthropic,Anthropic
+20241022_tools_claude-3-5-sonnet-updated,3938066e2dcb15df79d9960d9ab2af8bcbcd9ad3,Tools,Anthropic,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022|claude-3.5-sonnet-20241022,Anthropic,Anthropic
+20241023_emergent,9bfdbfe53cfeb40acaa942c4f58d818abdbce54d,Emergent E1,,Anthropic,Multiple,claude-3-5-sonnet-20241022|gpt-4o-2024-08-06,Emergent E1,Anthropic|OpenAI
+20241025_composio_swekit,72f67ac7f4f2a90cd830da35fc17fcf2f49d9782,Composio SWE-Kit,,Anthropic,Multiple,claude-3-5-sonnet-20241022|o1-mini,Composio SWEkit,Anthropic|OpenAI
+20241028_agentless-1.5_gpt4o,dd653926879b795d5affffe7f5b75485a4112f3a,Agentless-1.5,Agentless,OpenAI,GPT-4o,gpt-4o-2024-05-13,Agentless,OpenAI
+20241028_solver,53c046388e355afd20c1a594d3bd183e6c3fdef3,Solver,,,Undisclosed,,Solver,
+20241029_OpenHands-CodeAct-2.1-sonnet-20241022,2c641a8467702ebed898caaf399205cdb0b433f7,OpenHands,OpenHands,Anthropic,CodeAct v2.1 (claude-3-5-sonnet-20241022),,OpenHands,Anthropic
+20241029_epam-ai-run-claude-3-5-sonnet,ac0eecccb01edab3494c64efcf0abee671c56c9a,EPAM AI/Run Developer Agent,,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022,EPAM AI/Run Developer Agent,Anthropic
+20241030_nfactorial,8b0a91ec7f282d217964140befb03c4955070ba5,nFactorial,,Anthropic,Multiple,claude-3-5-sonnet-20241022|gpt-4o-2024-08-06|o1-preview,nFactorial,Anthropic|OpenAI
+20241105_nfactorial,a59f92330ac53152da21d3c23829395271c83dda,nFactorial,,Anthropic,Multiple,claude-3-5-sonnet-20241022|gpt-4o-2024-08-06,nFactorial,Anthropic|OpenAI
+20241106_navie-2-gpt4o-sonnet,272525fb91f25dac968288a46aeeb06bb03feebf,AppMap Navie v2,,Anthropic,Multiple,claude-3-5-sonnet-20241022|gpt-4o-2024-08-06,AppMap Navie,Anthropic|OpenAI
+20241108_autocoderover-v2.0-claude-3-5-sonnet-20241022,13e67fd69ce5e14a2c680bbb9e096de67c1e0258,AutoCodeRover-v2.0,,Anthropic,Claude 3.5-Sonnet-20241022,claude-3-5-sonnet-20241022,AutoCodeRover,Anthropic
+20241108_devlo,1bb5ebffbb768ec8e44eae082781f07ae935fd8c,devlo,,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022,devlo,Anthropic
+20241113_nebius-search-open-weight-models-11-24,7ca7195db97ec160f04593629cba34d498ba6757,Nebius AI,,Meta,Multiple,Llama 3.1|Qwen 2.5,Nebius AI,Meta|Qwen
+20241120_artemis_agent,f8d27db89a3d9c5ffc92b5c4f8c20e03b1da0ffa,Artemis Agent v1,,,Undisclosed,,Artemis Agent v1,
+20241125_enginelabs,96eb8849ea3be12727f8f3619e1988a0e235f92b,Engine Labs,Engine Labs,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022,Engine Labs,Anthropic
+20241125_marscode-agent-dev,727e69bc1f196f30c0c32fc45c0affaec9f55cf8,Bytedance MarsCode Agent,Bytedance,,Undisclosed,,Bytedance,
+20241128_SWE-Fixer_Qwen2.5-7b-retriever_Qwen2.5-72b-editor_20241128,9ad02ae64246d4a03ab266b3089bda1d03f4f64d,SWE-Fixer,,Qwen,Qwen2.5 (7B + 72B),Qwen 2.5,SWE-Fixer,Qwen
+20241202_agentless-1.5_claude-3.5-sonnet-20241022,30671a7cb2a280f7ff88c372bdb18e8d099639b7,Agentless-1.5,Agentless,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022,Agentless,Anthropic
+20241202_amazon-q-developer-agent-20241202-dev,4bee9dae19204f4d518c7f0397b585380755dbf5,Amazon Q Developer Agent,AWS,,Undisclosed,,AWS,
+20241208_gru,20554283a12bf0ebfbf219caff4ad412ae5b7d6d,Gru,,,Undisclosed,,Gru,
+20241212_epam-ai-run-claude-3-5-sonnet,3fc80d85aada8b843374d756fd927ac106d8c3fd,EPAM AI/Run Developer Agent,,Anthropic,Claude 3.5 Sonnet,claude-3-5-sonnet-20241022,EPAM AI/Run Developer Agent,Anthropic
+20241212_google_jules_gemini_2.0_flash_experimental,3111aaf0eda2d332b76dc92954d3f229e307d022,Google Jules,Google,Google DeepMind,Gemini 2.0 Flash (v20241212-experimental),,Google,Google DeepMind
+20241213_devlo,a6fdff3bc46d81b7d6b2f8a5d78c22ce2ab71d5e,devlo,,,Undisclosed,,devlo,
+20241221_codestory_midwit_claude-3-5-sonnet_swe-search,c722147c074243f9e6a78414fe8d81e3b850f2c8,CodeStory Midwit Agent,,Anthropic,swe-search,claude-3-5-sonnet-20241022,CodeStory Midwit Agent,Anthropic
+20241223_emergent,8b0b49eed98d4d4afe4515bfd17b8a5af649ed98,Emergent E1,,Anthropic,Multiple,claude-3-5-sonnet-20241022|gpt-4o-2024-08-06,Emergent E1,Anthropic|OpenAI

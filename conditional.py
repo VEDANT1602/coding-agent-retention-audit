@@ -64,7 +64,9 @@ def main():
         location = "below" if actual < lo else "above" if actual > hi else "inside"
         intervals.append(dict(earlier=earlier, later=later, observed_losses=actual,
                               expected_losses=round(mean, 9), reference_low=lo, reference_high=hi,
-                              position=location))
+                              position=location,
+                              mass_below=sum(v for k, v in counts.items() if k < lo) / denominator,
+                              mass_above=sum(v for k, v in counts.items() if k > hi) / denominator))
         if (earlier, later) == (AMAZON_MAY, AMAZON_JULY):
             distribution = [dict(losses=x, probability=format(counts[x] / denominator, ".15g"))
                             for x in sorted(counts)]
