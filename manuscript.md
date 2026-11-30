@@ -87,7 +87,7 @@ For the Amazon Q switch, the actionable result is the list of 23 cases. A team c
 
 The companion repository includes the binary outcome matrix, source blob identifiers, repeated-run source rates, all derived comparisons, both figures, and independent checks. The analysis and tests run offline with Python's standard library. The plots use Matplotlib.
 
-Vedant Thaker selected the question, designed the study and analyzed the results. OpenAI Codex assisted with the methods and manuscript, wrote and ran analysis code, and checked the sources and calculations for the difficulty-matched and repeated-run comparisons. A locally run Qwen2.5 model supplied targeted wording suggestions during editing of an earlier draft. The calculations in this version can be reproduced from the named public sources.
+Vedant Thaker is the sole author. He chose the research question, designed the study and analyzed the results. He used OpenAI Codex for methods development, writing and running the analysis code, checking sources and calculations, and drafting the paper. A local Qwen2.5 model suggested edits to an earlier draft. The calculations in this version can be reproduced from the named public sources.
 
 ## References
 
