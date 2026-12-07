@@ -2,6 +2,8 @@
 
 Across 872 pairs of 2024 submissions that gained at least five percentage points, the median pair lost 13.74% of its earlier passes. Reassigning later passes among issues of similar difficulty gave a median expectation of 13.96%. Among the 872 counts, 786 were inside their central reference range, 65 below and 21 above. A pair falling within the reference can still contain an individual regression.
 
+![Contributions to the total loss count by peer pass count](loss_shares.png)
+
 The May and July Amazon Q submissions illustrate the difference. July gained 66 passes overall and lost 23 of May’s 128. Under the within-band reference the expectation was 32.28 losses and the central 95% of counts lay between 27 and 38. The archive identifies 23 cases to inspect. This pair actually retained more May passes than the reference typically produces.
 
 [Preprint (PDF)](manuscript.pdf) · [Manuscript](manuscript.md) · [Historical comparisons](results.csv) · [Difficulty-matched results](case_mix.csv)
@@ -21,8 +23,6 @@ The May and July Amazon Q submissions illustrate the difference. July gained 66 
 The historical comparison sets aside both submissions and uses the other 49 to stratify each issue by its solve count. It preserves each submission's margins in each band. The repeat reference recovers the fraction of first-run resolutions lost on a second attempt from published five-run pass@1 and pass@2 rates. The experiments use different agents, score ranges and selection rules. Their rates cannot be subtracted to estimate how much of a 2024 loss was caused by switching.
 
 The two hardest bands supplied 4,227 of 17,952 losses (23.55%). An issue had fewer than ten peer passes in these bands. The 25–29 peer-pass band produced the largest count, 2,810.
-
-![Contributions to the total loss count by peer pass count](loss_shares.png)
 
 ## Changing the peer group
 
@@ -103,8 +103,6 @@ The repeat-rate input transcribes the two numeric Verified columns for the 21 ma
 
 The published ICML version of SWE-ABS counted 2,184 of 11,041 previously passing patches (19.78%) as failing strengthened tests in its top-30-agent sample. In Section 4.4.1 the authors say they revised or removed overfitted assertions on 53 issues before reporting those results. OpenAI’s benchmark audit examined the complementary problem of correct patches failing flawed tests, as well as evidence of training exposure. These studies clarify what a recorded pass or fail means. Neither supplies a correction factor for the historical submissions. [SWE-ABS](https://proceedings.mlr.press/v306/yu26b.html) · [OpenAI benchmark audit](https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/)
 
-## Publication and maintenance
+## Preprint
 
-Independent preprint maintained by **Vedant Thaker**. The intended outlet is *Information and Software Technology*, Short Communications. The paper examines an empirical software metric and the conditions under which it informs tool selection. The journal lists both empirical software-engineering studies and software quality and metrics in its scope. [Publisher's description of the journal and article type](https://shop.elsevier.com/journals/information-and-software-technology/0950-5849)
-
-[Download the latest preprint](https://github.com/VEDANT1602/coding-agent-retention-audit/releases/latest)
+Vedant Thaker maintains the [manuscript source](manuscript.md) and the [downloadable preprint](https://github.com/VEDANT1602/coding-agent-retention-audit/releases/latest).
