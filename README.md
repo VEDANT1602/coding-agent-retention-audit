@@ -105,4 +105,4 @@ The published ICML version of SWE-ABS counted 2,184 of 11,041 previously passing
 
 ## Preprint
 
-Vedant Thaker maintains the [manuscript source](manuscript.md) and the [downloadable preprint](https://github.com/VEDANT1602/coding-agent-retention-audit/releases/latest).
+Vedant Thaker maintains the [manuscript source](manuscript.md) and the [GitHub preprint releases](https://github.com/VEDANT1602/coding-agent-retention-audit/releases). [Technical-report catalog](https://github.com/VEDANT1602/research-library/blob/main/CATALOG.md)
